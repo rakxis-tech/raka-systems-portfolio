@@ -1,13 +1,40 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
 interface TelemetryOrbProps {
   artifactCount: number;
 }
 
+const ORB_MODES = [
+  {
+    id: "web",
+    kicker: "01 · Web & Landing",
+    title: "Website & Landing Page",
+    detail: "Cepat, responsif, siap konversi untuk bisnis & profil profesional.",
+    pill: "READY FOR WEB BUILD",
+  },
+  {
+    id: "ai",
+    kicker: "02 · AI Workflow",
+    title: "AI-Based Tools & Agents",
+    detail: "Otomasi tugas berulang, olah dokumen, dan asisten data internal.",
+    pill: "AI PIPELINE ARMED",
+  },
+  {
+    id: "ext",
+    kicker: "03 · Extensions",
+    title: "Chrome & Edge Extension",
+    detail: "Alat bantu kerja langsung di browser—personal maupun corporate.",
+    pill: "BROWSER EXTENSION READY",
+  },
+];
+
 export function TelemetryOrb({ artifactCount }: TelemetryOrbProps) {
   const teleRef = useRef<HTMLDivElement>(null);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const activeMode = ORB_MODES[activeIdx];
 
   useEffect(() => {
     const tele = teleRef.current;
@@ -43,9 +70,22 @@ export function TelemetryOrb({ artifactCount }: TelemetryOrbProps) {
   }, []);
 
   return (
-    <div className="hero-visual" aria-label="Status telemetri sistem">
+    <div className="hero-visual" aria-label="Fokus layanan freelance interaktif">
       <div className="tele" ref={teleRef}>
-        <div className="disc" aria-hidden="true">
+        <div
+          className="disc"
+          role="button"
+          tabIndex={0}
+          aria-label="Ganti fokus layanan di radar telemetri"
+          onClick={() => setActiveIdx((i) => (i + 1) % ORB_MODES.length)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setActiveIdx((i) => (i + 1) % ORB_MODES.length);
+            }
+          }}
+          style={{ cursor: "pointer" }}
+        >
           <span className="ring r1" />
           <span className="ring r2" />
           <span className="ring r3" />
@@ -53,25 +93,79 @@ export function TelemetryOrb({ artifactCount }: TelemetryOrbProps) {
           <span className="ring-dash" />
           <span className="axis x" />
           <span className="axis y" />
-          <span className="core" />
+          <motion.span
+            key={activeMode.id}
+            className="core"
+            initial={{ scale: 0.94 }}
+            animate={{ scale: 1 }}
+            transition={{ type: "spring", stiffness: 280, damping: 20 }}
+          />
         </div>
-        <div className="callout c1">
-          <div className="cl-k">Focus</div>
-          <div className="cl-v">Web apps, SaaS &amp; AI pipelines</div>
-        </div>
-        <div className="callout c2">
-          <div className="cl-k">Active stack</div>
-          <div className="cl-v">Next.js · TypeScript · GitOps · AI Agents</div>
-        </div>
-        <div className="callout c3">
-          <div className="cl-k">Live artifacts</div>
-          <div className="cl-v">{artifactCount} systems active in production</div>
-        </div>
+
+        {ORB_MODES.map((mode, idx) => {
+          const posClass = idx === 0 ? "c1" : idx === 1 ? "c2" : "c3";
+          const isActive = idx === activeIdx;
+          return (
+            <motion.button
+              key={mode.id}
+              type="button"
+              onClick={() => setActiveIdx(idx)}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              className={`callout ${posClass}`}
+              aria-pressed={isActive}
+              style={{
+                textAlign: "left",
+                borderColor: isActive ? "var(--accent)" : undefined,
+                boxShadow: isActive
+                  ? "0 12px 28px -16px rgba(217, 45, 32, 0.35)"
+                  : undefined,
+              }}
+            >
+              <div className="cl-k" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span>{mode.kicker}</span>
+                {isActive && (
+                  <span
+                    style={{
+                      width: "5px",
+                      height: "5px",
+                      borderRadius: "50%",
+                      background: "var(--accent)",
+                    }}
+                  />
+                )}
+              </div>
+              <div className="cl-v">{mode.title}</div>
+            </motion.button>
+          );
+        })}
       </div>
-      <span className="status-pill">
-        <i aria-hidden="true" />
-        System online · Cirebon, ID
-      </span>
+
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeMode.id}
+          initial={{ opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -4 }}
+          transition={{ duration: 0.2 }}
+          style={{ textAlign: "center", maxWidth: "36ch" }}
+        >
+          <span className="status-pill">
+            <i aria-hidden="true" />
+            {activeMode.pill} · {artifactCount} LIVE
+          </span>
+          <p
+            style={{
+              marginTop: "10px",
+              fontSize: "12.5px",
+              color: "var(--muted)",
+              lineHeight: 1.45,
+            }}
+          >
+            {activeMode.detail}
+          </p>
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }

@@ -2,67 +2,67 @@
   "schemaVersion": 2,
   "site": {
     "brandName": "Raka",
-    "brandDescriptor": "Systems & Build",
-    "headline": "Membangun sistem yang terpakai di produksi, bukan sekadar pajangan.",
-    "subline": "Saya merancang arsitektur web, produk SaaS, infrastruktur digital, dan otomasi AI—berfokus menyelesaikan hambatan operasional dari kode hingga deployment.",
-    "heroNote": "4 produk & infrastruktur live · Cirebon, ID",
+    "brandDescriptor": "Indrabrata Setiawan",
+    "headline": "Website, AI tools, dan extension—siap pakai tanpa ribet.",
+    "subline": "Saya Raka Indrabrata Setiawan. Saya bantu buatkan web, landing page, AI tools, dan browser extension untuk workflow personal maupun perusahaan Anda.",
+    "heroNote": "Freelance Systems Builder · Cirebon, ID",
     "ticker": [
-      "Arsitektur sistem sebelum menulis kode",
-      "Tanpa bloat, tanpa jargon kosong",
-      "Rilis ke produksi, bukan sekadar purwarupa",
-      "Otomasi alur kerja berulang",
-      "Validasi data di atas asumsi",
-      "Disiplin operasional lintas domain"
+      "Website & Landing Page",
+      "AI-Based Workflow Tools",
+      "Chrome & Edge Extensions",
+      "Otomasi Kerja Personal & Corporate",
+      "Tanpa Fitur Berlebihan",
+      "Cepat Rilis & Mudah Dipakai"
     ],
-    "aboutHeadline": "Standar kerja yang tidak dapat ditawar.",
-    "aboutNote": "Saya memiliki latar belakang dokter (MD) dan sedang menempuh studi MMRS—namun di sini hal tersebut bukan untuk pencitraan. Latar belakang tersebut membentuk kebiasaan kerja yang sistematis, teliti terhadap validitas data, serta tidak menoleransi solusi setengah matang.",
+    "aboutHeadline": "Ringkas, rapi, langsung terpakai.",
+    "aboutNote": "Saya Raka Indrabrata Setiawan, berlatar belakang medis (MD) dan studi MMRS. Kebiasaan kerja yang terstruktur dan teliti pada data saya bawa ke setiap proyek—agar sistem yang dibangun benar-benar meringankan kerja Anda, bukan menambah beban baru.",
     "guardrails": [
       {
         "id": "validity",
-        "title": "Schema & Validity First",
-        "body": "Data tidak valid wajib ditolak di gerbang validasi, bukan dibiarkan lolos menjadi cacat tersembunyi di lingkungan produksi.",
-        "evidence": "Zod · pnpm validate:content · 422 di API"
+        "title": "Data Bersih Sejak Awal",
+        "body": "Setiap input divalidasi ketat agar tidak memicu bug atau data berantakan saat tim Anda bekerja.",
+        "evidence": "Zod schema · validasi otomatis"
       },
       {
         "id": "lean",
-        "title": "Lean Performance by Default",
-        "body": "Server-side rendering untuk konten inti, animasi secukupnya, tanpa ketergantungan grafis 3D berat yang membebani peramban pengguna.",
-        "evidence": "Transform/opacity only · Canvas aktif di viewport"
+        "title": "Cepat & Ringan",
+        "body": "Website dan tools tetap responsif di laptop maupun ponsel tanpa beban skrip yang tidak perlu.",
+        "evidence": "SSR · 60fps micro-interactions"
       },
       {
         "id": "agent-ready",
-        "title": "Human + AI Agent Ready",
-        "body": "Struktur repositori dan konten dirancang deterministik agar manusia maupun AI coding agent dapat berkolaborasi secara aman.",
-        "evidence": "portfolio.json · pengurutan deterministik · tanpa HTML mentah"
+        "title": "Mudah Dikembangkan Lagi",
+        "body": "Struktur kode dan konten disusun bersih agar mudah diperbarui oleh Anda, tim internal, maupun AI agent.",
+        "evidence": "Single source of truth · GitOps"
       },
       {
         "id": "anti-slop",
-        "title": "Zero Preachy Bullshit",
-        "body": "Komunikasi langsung menuju solusi, transparan mengenai trade-off teknis, dan bebas dari jargon pemasaran yang tidak terukur.",
-        "evidence": "Tanpa metrik fiktif · seluruh klaim merujuk artefak live"
+        "title": "Jelas & Tanpa Basa-Basi",
+        "body": "Fokus pada fitur yang memang Anda butuhkan—hemat biaya, jelas alurnya, dan tanpa jargon kosong.",
+        "evidence": "Sesuai kebutuhan nyata di lapangan"
       }
     ],
     "credentials": [
       {
-        "period": "2021–NOW",
-        "label": "IT Support & Digital Ops · IDI Kota Cirebon"
+        "period": "LAYANAN",
+        "label": "Website & Landing Page Konversi Tinggi"
       },
       {
-        "period": "CERTIFIED",
-        "label": "Prompt Optimization Specialist"
+        "period": "OTOMASI",
+        "label": "AI Tools & Agent Workflow Bisnis"
       },
       {
-        "period": "ACTIVE",
-        "label": "SaaS, Infrastruktur Web & Pipeline AI Agent"
+        "period": "EXTENSION",
+        "label": "Browser Extension Personal & Corporate"
       },
       {
-        "period": "DOMAIN EDGE",
-        "label": "Disiplin Operasional MD / MMRS"
+        "period": "LATAR BELAKANG",
+        "label": "MD / MMRS · Ketelitian Operasional"
       }
     ],
     "contact": {
-      "headline": "Memiliki tantangan teknis yang perlu dieksekusi?",
-      "subline": "Terbuka untuk diskusi kolaborasi B2B, arsitektur web, otomasi alur kerja, maupun peninjauan sistem—silakan hubungi melalui email atau LinkedIn secara langsung.",
+      "headline": "Butuh web, AI tools, atau extension?",
+      "subline": "Pilih kebutuhan Anda di kartu samping untuk menyiapkan brief singkat—cocok untuk proyek personal maupun perusahaan.",
       "email": "raka.indrabratas@gmail.com",
       "linkedin": "https://linkedin.com/in/rakais",
       "location": "Kota Cirebon, Jawa Barat, ID"
@@ -72,17 +72,17 @@
     {
       "slug": "casivum",
       "title": "CasiVum",
-      "subtitle": "AI Implementation Studio & Workflow Automation Lab",
-      "summary": "Studio implementasi AI dan pengembangan produk digital yang mengaudit alur kerja tim serta membangun AI Agent, otomasi proses, dan aplikasi khusus siap pakai.",
+      "subtitle": "AI Implementation Studio & Otomasi Workflow Bisnis",
+      "summary": "Studio implementasi AI yang mengaudit pekerjaan manual tim dan membangun AI Agent, otomasi dokumen, serta aplikasi web khusus.",
       "status": "live",
       "themeVariant": "obsidian",
       "featured": true,
       "order": 1,
       "published": true,
-      "categoryLabel": "01 / Studio",
+      "categoryLabel": "01 / AI Studio",
       "mark": "CV",
-      "tags": ["AI Implementation", "AI Agents", "Workflow Automation"],
-      "role": ["Founder", "Systems Architect", "Builder"],
+      "tags": ["AI Tools", "Workflow Automation", "Web App"],
+      "role": ["Founder", "Systems Builder"],
       "stack": ["Next.js", "OpenClaw", "Hermes Agent", "n8n"],
       "url": "https://casivum.web.id",
       "links": [
@@ -99,32 +99,30 @@
       "sections": [
         {
           "key": "problem",
-          "title": "Problem",
+          "title": "Masalah Klien",
           "body": [
-            "Banyak organisasi mengadopsi AI sekadar mengikuti tren tanpa terlebih dahulu memetakan titik kemacetan operasional yang sebenarnya.",
-            "Akibatnya, tim dibebani aplikasi baru yang memaksa perubahan kebiasaan kerja sementara pekerjaan manual yang berulang tetap tidak terselesaikan."
+            "Banyak tim membuang jam kerja untuk tugas berulang atau membeli tool AI yang justru memaksa mereka belajar aplikasi baru dari nol."
           ]
         },
         {
           "key": "approach",
-          "title": "Approach",
+          "title": "Solusi yang Dibangun",
           "body": [
-            "Setiap keterlibatan dimulai dengan audit alur kerja terlebih dahulu—mencatat langkah manual, pelaku proses, dan titik pemborosan waktu sebelum menulis satu baris kode pun.",
-            "Sistem AI Agent (OpenClaw, Hermes Agent, n8n), ekstraksi dokumen, serta asisten internal diintegrasikan agar bekerja selaras di atas aplikasi yang sudah digunakan tim."
+            "Memetakan alur kerja yang paling menyita waktu terlebih dahulu, lalu memasang AI Agent (OpenClaw, Hermes Agent, n8n) dan antarmuka web langsung di atas alat yang sudah dipakai tim."
           ]
         },
         {
           "key": "outcome",
-          "title": "Implementation Scope",
+          "title": "Cakupan Layanan",
           "body": [
-            "Menghadirkan enam lini layanan terstruktur: otomasi alur kerja, AI Agent khusus, pengolahan dokumen pindaian, asisten berbasis konten internal, strategi AI, serta aplikasi web dan mobile."
+            "Enam solusi praktis: otomasi tugas berulang, AI Agent khusus, ekstraksi dokumen pindaian, asisten berbasis data internal, strategi AI, dan aplikasi web/mobile."
           ]
         },
         {
           "key": "status",
-          "title": "Status & Role",
+          "title": "Status",
           "body": [
-            "Beroperasi penuh di produksi pada domain casivum.web.id dan menjadi induk bagi produk SaaS CasiLog AI. Saya memimpin perancangan arsitektur sistem, strategi implementasi AI, hingga eksekusi deployment."
+            "Aktif di produksi pada casivum.web.id sekaligus menjadi induk produk SaaS CasiLog AI."
           ]
         }
       ],
@@ -134,18 +132,18 @@
     {
       "slug": "casilog",
       "title": "CasiLog AI",
-      "subtitle": "Asisten Dokumentasi Klinis & Logbook Dokter Internsip",
-      "summary": "Ekstensi peramban Chrome dan Edge yang mengonversi catatan pasien mentah menjadi draf SOAP (UKP), laporan UKM, dan SOP tindakan medis dalam satu panel terstruktur.",
+      "subtitle": "Browser Extension AI untuk Dokumentasi & Logbook Medis",
+      "summary": "Ekstensi Chrome & Edge yang mengubah catatan pasien mentah menjadi draf SOAP, laporan UKM, dan SOP tindakan dalam satu panel aman.",
       "status": "live",
       "themeVariant": "alabaster",
       "featured": true,
       "order": 2,
       "published": true,
-      "categoryLabel": "02 / SaaS",
+      "categoryLabel": "02 / Extension",
       "mark": "CL",
-      "tags": ["SaaS Extension", "Clinical Workflow", "Privacy-First AI"],
-      "role": ["Product Architect", "Full-Stack Builder"],
-      "stack": ["Chrome & Edge Extension", "WHO ICD-10 (18.543 kode)", "Client Anonymizer"],
+      "tags": ["Browser Extension", "AI Tools", "Privacy-First"],
+      "role": ["Product Architect", "Extension Builder"],
+      "stack": ["Chrome & Edge Extension", "WHO ICD-10", "Client Anonymizer"],
       "url": "https://casivum.web.id/casilog",
       "links": [
         {
@@ -161,25 +159,23 @@
       "sections": [
         {
           "key": "problem",
-          "title": "Problem",
+          "title": "Masalah Klien",
           "body": [
-            "Dokter internsip di Indonesia harus menyusun logbook UKP, laporan UKM, dan dokumentasi tindakan medis secara berulang setelah jam jaga dengan format kolom yang ketat.",
-            "Di sisi lain, catatan klinis memuat data identitas pasien sensitif yang wajib dilindungi saat diproses secara digital."
+            "Menyusun ulang catatan pasien ke format logbook UKP, UKM, dan SOP tindakan sangat melelahkan setelah jam jaga, namun data pasien harus tetap rahasia."
           ]
         },
         {
           "key": "approach",
-          "title": "Approach",
+          "title": "Solusi yang Dibangun",
           "body": [
-            "Merancang ekstensi Chrome dan Edge satu panel dengan prinsip human-in-the-loop—bukan bot otomatis. Pengguna menempel catatan mentah, memeriksa draf yang disusun, mengedit seperlunya, lalu mengirim sendiri.",
-            "Sistem menyertakan anonimisasi identitas otomatis di sisi klien (nama, nomor rekam medis, NIK, telepon, tanggal), referensi 18.543 kode ICD-10 WHO edisi Kemenkes, serta kebijakan server tanpa penyimpanan isi catatan."
+            "Ekstensi satu panel di Chrome & Edge: identitas pasien disamarkan otomatis di browser pengguna, draf disusun berbasis 18.543 kode ICD-10 WHO, server tidak menyimpan catatan, dan pengguna tetap memeriksa sebelum kirim."
           ]
         },
         {
           "key": "status",
-          "title": "Status & Role",
+          "title": "Status",
           "body": [
-            "Live di produksi sebagai produk SaaS utama di bawah CasiVum pada casivum.web.id/casilog. Saya merancang arsitektur produk, skema data klinis, mekanisme privasi sisi klien, hingga implementasi aplikasinya."
+            "Live di produksi pada casivum.web.id/casilog sebagai produk ekstensi alur kerja medis."
           ]
         }
       ],
@@ -189,17 +185,17 @@
     {
       "slug": "cognesia",
       "title": "Cognesia",
-      "subtitle": "Platform Layanan Psikologi Pendidikan & Solusi Talenta",
-      "summary": "Pengelolaan platform web, infrastruktur terenkripsi, dan sistem layanan terpadu untuk biro psikologi dengan asesmen daring, konseling berlisensi, serta program SDM korporat.",
+      "subtitle": "Platform Web & Sistem Layanan Biro Psikologi",
+      "summary": "Website layanan terpadu dengan sistem booking konseling berlisensi, asesmen online, dan standar privasi data klien untuk korporat maupun individu.",
       "status": "live",
       "themeVariant": "terminal",
       "featured": false,
       "order": 3,
       "published": true,
-      "categoryLabel": "03 / Infra",
+      "categoryLabel": "03 / Web Platform",
       "mark": "CG",
-      "tags": ["Web Platform", "Tech Infrastructure", "Digital Ops"],
-      "role": ["Tech Infrastructure Lead", "Web Operations"],
+      "tags": ["Web Platform", "Booking System", "Tech Infra"],
+      "role": ["Tech Infrastructure Lead"],
       "stack": ["Encrypted Web Infra", "Scheduling System", "UU PDP Compliance"],
       "url": "https://cognesia.id",
       "links": [
@@ -216,30 +212,23 @@
       "sections": [
         {
           "key": "problem",
-          "title": "Problem",
+          "title": "Masalah Klien",
           "body": [
-            "Layanan psikologi dan asesmen SDM membutuhkan kehadiran digital yang kredibel sekaligus infrastruktur yang menjaga kerahasiaan data klien, verifikasi psikolog berlisensi (SILP/SIPP), dan keteraturan jadwal sesi daring maupun luring."
+            "Layanan psikologi membutuhkan situs yang terpercaya, jadwal sesi online/offline yang tidak bentrok, serta perlindungan data klien yang ketat."
           ]
         },
         {
           "key": "approach",
-          "title": "Approach",
+          "title": "Solusi yang Dibangun",
           "body": [
-            "Menyiapkan dan mengelola infrastruktur web terenkripsi dengan standar kepatuhan UU PDP, penguncian slot jadwal saat checkout, serta struktur layanan yang jelas untuk segmen individu, pelajar, sekolah, dan perusahaan."
+            "Mengelola infrastruktur web terenkripsi sesuai standar UU PDP, penguncian slot jadwal otomatis saat checkout, dan alur layanan untuk individu, sekolah, serta perusahaan."
           ]
         },
         {
           "key": "outcome",
-          "title": "Operational Impact",
+          "title": "Hasil Nyata",
           "body": [
-            "Mendukung operasional layanan untuk lebih dari 1.200 klien dan 45+ mitra institusi dari Cirebon hingga layanan daring nasional, meliputi psikotes, konseling, team building, pelatihan SDM, dan rekrutmen korporat."
-          ]
-        },
-        {
-          "key": "status",
-          "title": "Status & Role",
-          "body": [
-            "Live di produksi pada domain cognesia.id. Saya bertanggung jawab penuh atas arsitektur infrastruktur teknis, keandalan sistem web, keamanan deployment, dan operasional digitalnya."
+            "Menopang layanan lebih dari 1.200 klien dan 45+ mitra institusi untuk psikotes, konseling, pelatihan SDM, dan rekrutmen korporat."
           ]
         }
       ],
@@ -249,17 +238,17 @@
     {
       "slug": "amp-advertising",
       "title": "AMP Advertising",
-      "subtitle": "Katalog Digital & Modernisasi Web Workshop Signage B2B",
-      "summary": "Transformasi kehadiran web dan katalog enam lini produk signage untuk workshop reklame di Cirebon guna mempercepat spesifikasi kebutuhan dan alur konsultasi B2B.",
+      "subtitle": "Landing Page & Katalog Produk B2B Workshop Signage",
+      "summary": "Transformasi website katalog 6 lini produk reklame dan signage agar calon klien B2B langsung memahami spesifikasi dan terhubung ke WhatsApp.",
       "status": "live",
       "themeVariant": "signal",
       "featured": false,
       "order": 4,
       "published": true,
-      "categoryLabel": "04 / B2B Web",
+      "categoryLabel": "04 / Landing Page",
       "mark": "AA",
-      "tags": ["B2B Systems", "Digital Catalog", "Web Modernization"],
-      "role": ["Digital Systems Architect", "Web Builder"],
+      "tags": ["Landing Page", "B2B Catalog", "WhatsApp Funnel"],
+      "role": ["Web Builder", "Systems Architect"],
       "stack": ["Modern Web Stack", "Product Spec Catalog", "WhatsApp Funnel"],
       "url": "https://amp-advertising.web.id",
       "links": [
@@ -276,23 +265,23 @@
       "sections": [
         {
           "key": "problem",
-          "title": "Problem",
+          "title": "Masalah Klien",
           "body": [
-            "Bisnis workshop signage dan reklame sering kesulitan menyajikan spesifikasi material teknis—seperti ketebalan akrilik CNC, rangka besi galvanis, modul LED, hingga rambu K3 industri—secara terstruktur kepada calon klien B2B tanpa percakapan awal yang panjang dan berulang."
+            "Klien B2B sering bingung membandingkan bahan neon box, huruf timbul, hingga rambu K3, sehingga admin harus menjelaskan ulang lewat chat satu per satu."
           ]
         },
         {
           "key": "approach",
-          "title": "Approach",
+          "title": "Solusi yang Dibangun",
           "body": [
-            "Merancang ulang fondasi web Anta Mandiri Putra Advertising dengan katalog enam lini produk (Neon Box, Neon Flex, Running Text, Billboard, Merchandise Akrilik CNC, dan Produk K3), rincian material, cakupan wilayah Ciayumajakuning, serta jalur konsultasi langsung ke tim workshop."
+            "Membangun landing page dan katalog 6 lini produk lengkap dengan rincian material CNC/laser, area layanan, FAQ, dan tombol konsultasi WhatsApp langsung."
           ]
         },
         {
           "key": "status",
-          "title": "Status & Role",
+          "title": "Status",
           "body": [
-            "Live di produksi pada domain amp-advertising.web.id dan dipercaya klien komersial hingga korporat termasuk PT Adhi Karya. Saya menangani struktur informasi digital, pengembangan web, dan penataan alur konsultasi B2B."
+            "Aktif di produksi pada amp-advertising.web.id dan dipakai klien komersial hingga korporat seperti PT Adhi Karya."
           ]
         }
       ],

@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 
 export function PhilosophySection() {
@@ -17,69 +18,98 @@ export function PhilosophySection() {
         <div className="manif-head">
           <p className="eyebrow">
             <i aria-hidden="true" />
-            The anti-slop manifesto
+            Kenapa hasilnya sering beda
           </p>
           <div
             className="seg"
             role="group"
-            aria-label="Bandingkan pendekatan umum dan pendekatan saya"
+            aria-label="Bandingkan cara umum dan cara saya bekerja"
           >
-            <button
-              type="button"
-              aria-pressed={mode === "hype"}
-              onClick={() => setMode("hype")}
-            >
-              Pendekatan umum
-            </button>
-            <button
-              type="button"
-              aria-pressed={mode === "pragmatic"}
-              onClick={() => setMode("pragmatic")}
-            >
-              Pendekatan saya
-            </button>
+            {(["hype", "pragmatic"] as const).map((item) => {
+              const active = mode === item;
+              return (
+                <button
+                  key={item}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setMode(item)}
+                  style={{
+                    position: "relative",
+                    background: "transparent",
+                    color: active ? "var(--dark)" : undefined,
+                  }}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="manif-pill"
+                      transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        borderRadius: "999px",
+                        background: "var(--on-dark)",
+                        zIndex: 0,
+                      }}
+                    />
+                  )}
+                  <span style={{ position: "relative", zIndex: 1 }}>
+                    {item === "hype" ? "Cara umum" : "Cara saya"}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {mode === "hype" ? (
-          <p className="stmt">
-            Sebagian besar proyek digital berhenti di dek presentasi, sarat jargon
-            AI, dan <span className="hl">tidak pernah digunakan</span> oleh
-            pengguna di lapangan.
-          </p>
-        ) : (
-          <p className="stmt">
-            Saya membedah hambatan operasional yang sesungguhnya, merancang
-            arsitektur seminimal mungkin, dan{" "}
-            <span className="hl">merilis sistem yang langsung menghemat waktu</span>{" "}
-            sejak hari pertama.
-          </p>
-        )}
+        <AnimatePresence mode="wait">
+          {mode === "hype" ? (
+            <motion.p
+              key="hype"
+              className="stmt"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.24 }}
+            >
+              Banyak proyek web dan AI terlihat canggih di demo, tetapi{" "}
+              <span className="hl">ribet saat dipakai</span> tim Anda setiap hari.
+            </motion.p>
+          ) : (
+            <motion.p
+              key="pragmatic"
+              className="stmt"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.24 }}
+            >
+              Saya fokus pada alur kerja yang paling menyita waktu, lalu{" "}
+              <span className="hl">bangun sistem yang ringan</span> dan langsung
+              terpakai sejak hari pertama.
+            </motion.p>
+          )}
+        </AnimatePresence>
 
         <div className="manif-body">
           <article className="logcard bad">
             <div className="lc-head">
               <span className="lc-tag">
                 <i aria-hidden="true" />
-                Hype build
+                Yang sering terjadi
               </span>
-              <span className="lc-meta">Output</span>
+              <span className="lc-meta">Risiko</span>
             </div>
             <div className="log-row">
               <span className="n">01</span>
-              <p>Memulai dari memilih teknologi yang sedang ramai diperbincangkan</p>
+              <p>Langsung bikin fitur banyak tanpa cek kebutuhan tim</p>
             </div>
             <div className="log-row">
               <span className="n">02</span>
-              <p>Menambah fitur berlebih sebelum alur kerja inti tervalidasi</p>
-            </div>
-            <div className="log-row">
-              <span className="n">03</span>
-              <p>Menumpuk lapisan abstraksi dan dependensi yang berat</p>
+              <p>Memaksa pengguna pindah ke aplikasi baru yang asing</p>
             </div>
             <div className="log-row result">
-              <span className="n">04</span>
-              <p>Hasil: terlalu kompleks, lambat, dan sulit dipelihara</p>
+              <span className="n">03</span>
+              <p>Hasil: mahal di awal, jarang dipakai, dan sulit dirawat</p>
             </div>
           </article>
 
@@ -87,25 +117,21 @@ export function PhilosophySection() {
             <div className="lc-head">
               <span className="lc-tag">
                 <i aria-hidden="true" />
-                Pragmatic systems
+                Pendekatan saya
               </span>
-              <span className="lc-meta">Output</span>
+              <span className="lc-meta">Hasil</span>
             </div>
             <div className="log-row">
               <span className="n">01</span>
-              <p>Mengaudit hambatan operasional aktual dan sumber data utama</p>
+              <p>Petakan titik kerja manual yang paling makan waktu</p>
             </div>
             <div className="log-row">
               <span className="n">02</span>
-              <p>Mengunci skema tunggal dan batasan sistem sejak tahap awal</p>
-            </div>
-            <div className="log-row">
-              <span className="n">03</span>
-              <p>Merilis versi fungsional dengan otomasi yang terukur</p>
+              <p>Bangun web, AI tool, atau extension yang menyatu dengan kerja Anda</p>
             </div>
             <div className="log-row result">
-              <span className="n">04</span>
-              <p>Hasil: berjalan di produksi, ringan, dan mudah diiterasi</p>
+              <span className="n">03</span>
+              <p>Hasil: cepat rilis, hemat waktu harian, dan jelas biayanya</p>
             </div>
           </article>
         </div>

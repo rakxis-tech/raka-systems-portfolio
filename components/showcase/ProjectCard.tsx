@@ -1,8 +1,9 @@
 "use client";
 
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState, type MouseEvent } from "react";
 import type { ProjectData } from "@/lib/schema";
 
 interface ProjectCardProps {
@@ -25,15 +26,76 @@ function formatHost(url?: string): string {
 
 export function ProjectCard({ project, disableLink = false }: ProjectCardProps) {
   const [imgFailed, setImgFailed] = useState(false);
+  const [spot, setSpot] = useState({ x: 50, y: 50, active: false });
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  const rx = useMotionValue(0);
+  const ry = useMotionValue(0);
+  const srx = useSpring(rx, { stiffness: 260, damping: 24 });
+  const sry = useSpring(ry, { stiffness: 260, damping: 24 });
+
   const showImage = Boolean(project.cover?.src) && !imgFailed;
   const variantClass = `v-${project.themeVariant}`;
-  const statusClass = project.status === "wip" || project.status === "beta" ? "is-wip" : "";
+  const statusClass =
+    project.status === "wip" || project.status === "beta" ? "is-wip" : "";
   const categoryLabel =
     project.categoryLabel || `${String(project.order).padStart(2, "0")} / System`;
   const host = formatHost(project.url) || project.slug;
 
+  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (
+      typeof window === "undefined" ||
+      !window.matchMedia("(pointer: fine)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const rect = cardRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const px = ((e.clientX - rect.left) / rect.width) * 100;
+    const py = ((e.clientY - rect.top) / rect.height) * 100;
+    setSpot({ x: px, y: py, active: true });
+
+    const normX = (px / 100 - 0.5) * 2;
+    const normY = (py / 100 - 0.5) * 2;
+    rx.set(-normY * 2.5);
+    ry.set(normX * 2.5);
+  };
+
+  const handleMouseLeave = () => {
+    setSpot((s) => ({ ...s, active: false }));
+    rx.set(0);
+    ry.set(0);
+  };
+
   const content = (
-    <>
+    <motion.div
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        position: "relative",
+        display: "flex",
+        flexDirection: "column",
+        flex: 1,
+        rotateX: srx,
+        rotateY: sry,
+        transformPerspective: 900,
+      }}
+    >
+      {spot.active && (
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            inset: 0,
+            zIndex: 3,
+            pointerEvents: "none",
+            background: `radial-gradient(280px circle at ${spot.x}% ${spot.y}%, rgba(217, 45, 32, 0.08), transparent 70%)`,
+          }}
+        />
+      )}
+
       <div className="poster">
         {showImage && project.cover ? (
           <>
@@ -59,9 +121,7 @@ export function ProjectCard({ project, disableLink = false }: ProjectCardProps) 
         </div>
 
         {!showImage && (
-          <div className="poster-word">
-            {project.mark || project.title}
-          </div>
+          <div className="poster-word">{project.mark || project.title}</div>
         )}
 
         <div className="poster-bot">
@@ -99,7 +159,7 @@ export function ProjectCard({ project, disableLink = false }: ProjectCardProps) 
         <div className="pfoot">
           <span>{project.role.slice(0, 2).join(" · ")}</span>
           <span className="go">
-            Studi kasus{" "}
+            Lihat detail{" "}
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -112,7 +172,7 @@ export function ProjectCard({ project, disableLink = false }: ProjectCardProps) 
           </span>
         </div>
       </div>
-    </>
+    </motion.div>
   );
 
   if (disableLink) {

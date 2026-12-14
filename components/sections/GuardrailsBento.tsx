@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import type { SiteData } from "@/lib/schema";
 import { Reveal } from "@/components/ui/Reveal";
@@ -25,10 +26,10 @@ export function GuardrailsBento({ site }: GuardrailsBentoProps) {
             <div>
               <p className="eyebrow">
                 <i aria-hidden="true" />
-                System principles · Background
+                Tentang Raka Indrabrata Setiawan
               </p>
               <h2 className="h2">
-                {site.aboutHeadline || "Standar kerja yang tidak dapat ditawar."}
+                {site.aboutHeadline || "Ringkas, rapi, langsung terpakai."}
               </h2>
             </div>
             <p>{site.aboutNote}</p>
@@ -38,7 +39,7 @@ export function GuardrailsBento({ site }: GuardrailsBentoProps) {
             <div
               className="g-list"
               role="group"
-              aria-label="Prinsip rekayasa sistem"
+              aria-label="Standar pengerjaan proyek"
             >
               {site.guardrails.map((item, idx) => (
                 <button
@@ -59,17 +60,32 @@ export function GuardrailsBento({ site }: GuardrailsBentoProps) {
 
             {current && (
               <div className="g-preview" aria-live="polite">
-                <p className="gp-k">
-                  Evidence · {String(selectedIdx + 1).padStart(2, "0")} /{" "}
-                  {String(site.guardrails.length).padStart(2, "0")}
-                </p>
-                <h3>{current.title}</h3>
-                <p>{current.body}</p>
-                <div className="gp-rule" aria-hidden="true" />
-                <div className="gp-foot">
-                  <span>{current.evidence || "Verified engineering guardrail"}</span>
-                  <span aria-hidden="true">— RAKA.SYS</span>
-                </div>
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={current.id}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.22 }}
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      flex: 1,
+                    }}
+                  >
+                    <p className="gp-k">
+                      Standar · {String(selectedIdx + 1).padStart(2, "0")} /{" "}
+                      {String(site.guardrails.length).padStart(2, "0")}
+                    </p>
+                    <h3>{current.title}</h3>
+                    <p>{current.body}</p>
+                    <div className="gp-rule" aria-hidden="true" />
+                    <div className="gp-foot">
+                      <span>{current.evidence || "Teruji di produksi"}</span>
+                      <span aria-hidden="true">— RAKA.SYS</span>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
               </div>
             )}
           </div>

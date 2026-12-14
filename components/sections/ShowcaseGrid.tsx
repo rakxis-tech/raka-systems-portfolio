@@ -16,16 +16,15 @@ export function ShowcaseGrid({ projects }: ShowcaseGridProps) {
           <div>
             <p className="eyebrow">
               <i aria-hidden="true" />
-              Selected work · {countLabel} artifacts
+              Portofolio aktif · {countLabel} proyek
             </p>
             <h2 className="h2" style={{ marginTop: "20px" }}>
-              Sistem yang aktif berjalan di produksi.
+              Karya nyata yang sudah berjalan.
             </h2>
           </div>
           <p className="lead">
-            Bukan studi kasus fiktif. Seluruh proyek berikut merupakan produk,
-            platform, dan infrastruktur operasional nyata yang saya rancang atau
-            kelola langsung.
+            Website, AI tools, dan browser extension yang aktif dipakai klien
+            maupun pengguna di lapangan.
           </p>
         </Reveal>
 

@@ -725,11 +725,10 @@ p {
   background: color-mix(in oklch, var(--surface) 94%, transparent);
   border: 1px solid var(--border);
   box-shadow: 0 10px 26px -18px color-mix(in oklch, var(--fg) 55%, transparent);
-  transform: translate(
-    calc(var(--px, 0) * var(--mx, 0) * 1px),
-    calc(var(--py, 0) * var(--my, 0) * 1px)
-  );
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  translate: calc(var(--px, 0) * var(--mx, 0) * 1px)
+    calc(var(--py, 0) * var(--my, 0) * 1px);
+  transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .callout .cl-k {

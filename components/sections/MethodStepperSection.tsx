@@ -1,32 +1,55 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import { useRef, useState, type KeyboardEvent } from "react";
 
 const STEPS = [
   {
-    kicker: "Step 01 · Audit",
+    kicker: "01 · Audit",
     tab: "01 Audit",
-    title: "Membedah akar masalah, bukan sekadar gejalanya.",
-    body: "Sebelum menulis satu baris kode pun, saya memetakan proses manual yang menyita waktu, data yang tersebar tidak terstruktur, serta komponen yang sebenarnya tidak perlu dibangun.",
+    title: "Cari bagian kerja yang paling menyita waktu.",
+    body: "Cukup ceritakan alur kerja Anda sekarang. Kita tentukan mana yang perlu dibuatkan website, AI tool, atau browser extension.",
   },
   {
-    kicker: "Step 02 · Architect",
-    tab: "02 Architect",
-    title: "Struktur data tertib agar sistem mudah berkembang.",
-    body: "Skema data divalidasi secara ketat, alur state dirancang eksplisit, dan pemisahan server serta client dijaga bersih agar sistem tetap stabil saat skala bertambah.",
+    kicker: "02 · Architect",
+    tab: "02 Rancang",
+    title: "Alur simpel, data rapi, tanpa fitur mubazir.",
+    body: "Skema data dan antarmuka dirancang seringkas mungkin supaya tim Anda tidak perlu belajar ulang dari nol.",
   },
   {
-    kicker: "Step 03 · Ship",
-    tab: "03 Ship",
-    title: "Eksekusi terstruktur, langsung menuju produksi.",
-    body: "Menggabungkan fondasi rekayasa perangkat lunak dengan alur kerja berbantuan AI untuk mempercepat waktu pengembangan tanpa mengorbankan kualitas kode. Deployment berjalan otomatis dan siap diuji pengguna nyata.",
+    kicker: "03 · Ship",
+    tab: "03 Bangun",
+    title: "Eksekusi cepat, langsung siap dicoba.",
+    body: "Pengembangan dilakukan bertahap dan transparan hingga rilis ke produksi atau terpasang di browser Anda.",
   },
   {
-    kicker: "Step 04 · Verify",
-    tab: "04 Verify",
-    title: "Validasi di lapangan, bukan berdasarkan asumsi.",
-    body: "Memeriksa performa, skenario tepi, hingga perilaku pengguna aktual. Ketika ditemukan ketidaksesuaian dengan data lapangan, perbaikan dilakukan secara cepat dan terukur.",
+    kicker: "04 · Verify",
+    tab: "04 Uji",
+    title: "Pastikan benar-benar enak dipakai.",
+    body: "Diperiksa langsung bersama alur kerja nyata Anda. Jika ada yang kurang pas, langsung disesuaikan.",
   },
+];
+
+const TRACE_BARS = [
+  { name: "Input manual berulang", state: "Prioritas", width: "88%", hi: true },
+  { name: "Data tercecer lintas file", state: "Perlu dirapikan", width: "71%", hi: true },
+  { name: "Follow-up chat lambat", state: "Otomasi", width: "43%", hi: false },
+  { name: "Fitur tidak terpakai", state: "Dihapus", width: "20%", hi: false },
+];
+
+const SCHEMA_LINES = [
+  { text: "workflow.blueprint          ✓", cls: "c-ok" },
+  { text: "├─ input   → form / browser  ✓", cls: "c-key" },
+  { text: "├─ process → AI / validasi   ✓", cls: "c-key" },
+  { text: "├─ output  → siap pakai      ✓", cls: "c-key" },
+  { text: "└─ privacy → aman terkendali ✓", cls: "c-ok" },
+];
+
+const PIPE_NODES = [
+  { k: "01", title: "Brief", sub: "15 menit" },
+  { k: "02", title: "Prototipe", sub: "interaktif" },
+  { k: "03", title: "Build", sub: "teruji" },
+  { k: "04", title: "Live", sub: "siap pakai" },
 ];
 
 export function MethodStepperSection() {
@@ -48,209 +71,202 @@ export function MethodStepperSection() {
         <div className="method-head">
           <p className="eyebrow">
             <i aria-hidden="true" />
-            How I build
+            Alur kerja sama
           </p>
-          <h2 className="h2">Audit. Architect. Ship. Verify.</h2>
+          <h2 className="h2">Audit. Rancang. Bangun. Uji.</h2>
         </div>
 
         <div className="method-grid">
-          <div className="step-copy">
-            <p className="step-kicker">{step.kicker}</p>
-            <h3>{step.title}</h3>
-            <p>{step.body}</p>
-          </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={step.kicker}
+              className="step-copy"
+              initial={{ opacity: 0, x: -8 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 8 }}
+              transition={{ duration: 0.22 }}
+            >
+              <p className="step-kicker">{step.kicker}</p>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </motion.div>
+          </AnimatePresence>
 
           <div className="blueprint">
-            {activeIndex === 0 && (
-              <div
-                id="panel-0"
-                role="tabpanel"
-                aria-labelledby="tab-0"
-                className="panel"
-              >
-                <div className="fig-head">
-                  <span>FIG. 1 — Bottleneck trace</span>
-                  <span className="fig-tag">Audit</span>
-                </div>
-                <div className="fig-body">
-                  <div className="trace">
-                    <div className="trace-row hi">
-                      <div className="trace-top">
-                        <span className="trace-name">Input manual berulang</span>
-                        <span className="trace-state">Friksi tinggi</span>
-                      </div>
-                      <span className="trace-bar">
-                        <i style={{ width: "88%" }} />
-                      </span>
-                    </div>
-                    <div className="trace-row hi">
-                      <div className="trace-top">
-                        <span className="trace-name">
-                          Data tersebar lintas berkas
-                        </span>
-                        <span className="trace-state">Duplikasi</span>
-                      </div>
-                      <span className="trace-bar">
-                        <i style={{ width: "71%" }} />
-                      </span>
-                    </div>
-                    <div className="trace-row">
-                      <div className="trace-top">
-                        <span className="trace-name">
-                          Koordinasi menunggu balasan pesan
-                        </span>
-                        <span className="trace-state">Menunggu</span>
-                      </div>
-                      <span className="trace-bar">
-                        <i style={{ width: "43%" }} />
-                      </span>
-                    </div>
-                    <div className="trace-row">
-                      <div className="trace-top">
-                        <span className="trace-name">
-                          Fitur yang tidak terpakai
-                        </span>
-                        <span className="trace-state">Dieliminasi</span>
-                      </div>
-                      <span className="trace-bar">
-                        <i style={{ width: "22%" }} />
-                      </span>
+            <AnimatePresence mode="wait">
+              {activeIndex === 0 && (
+                <motion.div
+                  key="panel-0"
+                  id="panel-0"
+                  role="tabpanel"
+                  aria-labelledby="tab-0"
+                  className="panel"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.22 }}
+                >
+                  <div className="fig-head">
+                    <span>FIG. 1 — Pemetaan hambatan</span>
+                    <span className="fig-tag">Audit</span>
+                  </div>
+                  <div className="fig-body">
+                    <div className="trace">
+                      {TRACE_BARS.map((bar, i) => (
+                        <div
+                          key={bar.name}
+                          className={`trace-row ${bar.hi ? "hi" : ""}`}
+                        >
+                          <div className="trace-top">
+                            <span className="trace-name">{bar.name}</span>
+                            <span className="trace-state">{bar.state}</span>
+                          </div>
+                          <span className="trace-bar">
+                            <motion.i
+                              initial={{ width: "0%" }}
+                              animate={{ width: bar.width }}
+                              transition={{
+                                duration: 0.55,
+                                delay: i * 0.08,
+                                ease: [0.22, 1, 0.36, 1],
+                              }}
+                            />
+                          </span>
+                        </div>
+                      ))}
                     </div>
                   </div>
-                </div>
-                <p className="fig-note">
-                  Friksi relatif tiap tahapan — berdasarkan hasil audit, bukan
-                  asumsi.
-                </p>
-              </div>
-            )}
+                  <p className="fig-note">
+                    Hanya bangun bagian yang benar-benar menghemat waktu Anda.
+                  </p>
+                </motion.div>
+              )}
 
-            {activeIndex === 1 && (
-              <div
-                id="panel-1"
-                role="tabpanel"
-                aria-labelledby="tab-1"
-                className="panel"
-              >
-                <div className="fig-head">
-                  <span>FIG. 2 — Schema &amp; boundary</span>
-                  <span className="fig-tag">Zod · strict</span>
-                </div>
-                <div className="fig-body">
-                  <pre className="fig-code">
-                    <span className="c-mut">portfolio</span>.schema{"            "}
-                    <span className="c-ok">✓</span>
-                    {"\n"}├─ site{"                    "}
-                    <span className="c-ok">✓</span> wajib
-                    {"\n"}├─ projects[]{"              "}
-                    <span className="c-ok">✓</span> slug unik
-                    {"\n"}│  ├─ status{"               "}
-                    <span className="c-key">enum</span> live · beta · wip
-                    {"\n"}│  ├─ order{"                "}
-                    <span className="c-key">int</span> 0–999 · unik
-                    {"\n"}│  └─ sections[]{"           "}
-                    <span className="c-key">maks 5</span> · ≤ 400 karakter
-                    {"\n"}└─ contact.email{"           "}
-                    <span className="c-ok">✓</span> format email valid
-                  </pre>
-                </div>
-                <p className="fig-note">
-                  Data tidak valid ditolak di gerbang — build, API, dan CLI
-                  menggunakan skema tunggal yang sama.
-                </p>
-              </div>
-            )}
+              {activeIndex === 1 && (
+                <motion.div
+                  key="panel-1"
+                  id="panel-1"
+                  role="tabpanel"
+                  aria-labelledby="tab-1"
+                  className="panel"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.22 }}
+                >
+                  <div className="fig-head">
+                    <span>FIG. 2 — Struktur sistem</span>
+                    <span className="fig-tag">Clean Spec</span>
+                  </div>
+                  <div className="fig-body">
+                    <pre className="fig-code">
+                      {SCHEMA_LINES.map((line, i) => (
+                        <motion.span
+                          key={line.text}
+                          className={line.cls}
+                          style={{ display: "block" }}
+                          initial={{ opacity: 0, x: -6 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.25, delay: i * 0.07 }}
+                        >
+                          {line.text}
+                        </motion.span>
+                      ))}
+                    </pre>
+                  </div>
+                  <p className="fig-note">
+                    Alur input–proses–output dikunci sejak awal agar bebas drama.
+                  </p>
+                </motion.div>
+              )}
 
-            {activeIndex === 2 && (
-              <div
-                id="panel-2"
-                role="tabpanel"
-                aria-labelledby="tab-2"
-                className="panel"
-              >
-                <div className="fig-head">
-                  <span>FIG. 3 — Deploy pipeline</span>
-                  <span className="fig-tag">GitOps</span>
-                </div>
-                <div className="fig-body">
-                  <div className="pipe">
-                    <div className="pipe-node">
-                      <span className="pn-k">01</span>
-                      <strong>Commit</strong>
-                      <em>content json</em>
-                    </div>
-                    <i className="pipe-link" aria-hidden="true" />
-                    <div className="pipe-node">
-                      <span className="pn-k">02</span>
-                      <strong>Validate</strong>
-                      <em>zod schema</em>
-                    </div>
-                    <i className="pipe-link" aria-hidden="true" />
-                    <div className="pipe-node">
-                      <span className="pn-k">03</span>
-                      <strong>Build</strong>
-                      <em>atomic</em>
-                    </div>
-                    <i className="pipe-link" aria-hidden="true" />
-                    <div className="pipe-node">
-                      <span className="pn-k">04</span>
-                      <strong>Live</strong>
-                      <em>production</em>
+              {activeIndex === 2 && (
+                <motion.div
+                  key="panel-2"
+                  id="panel-2"
+                  role="tabpanel"
+                  aria-labelledby="tab-2"
+                  className="panel"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.22 }}
+                >
+                  <div className="fig-head">
+                    <span>FIG. 3 — Proses eksekusi</span>
+                    <span className="fig-tag">Delivery</span>
+                  </div>
+                  <div className="fig-body">
+                    <div className="pipe">
+                      {PIPE_NODES.map((node, i) => (
+                        <div key={node.k} style={{ display: "contents" }}>
+                          <motion.div
+                            className="pipe-node"
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.28, delay: i * 0.1 }}
+                          >
+                            <span className="pn-k">{node.k}</span>
+                            <strong>{node.title}</strong>
+                            <em>{node.sub}</em>
+                          </motion.div>
+                          {i < PIPE_NODES.length - 1 && (
+                            <i className="pipe-link" aria-hidden="true" />
+                          )}
+                        </div>
+                      ))}
                     </div>
                   </div>
-                </div>
-                <p className="fig-note">
-                  Deployment otomatis, terukur, dan langsung siap digunakan oleh
-                  pengguna nyata.
-                </p>
-              </div>
-            )}
+                  <p className="fig-note">
+                    Progres bisa Anda pantau langsung lewat preview link.
+                  </p>
+                </motion.div>
+              )}
 
-            {activeIndex === 3 && (
-              <div
-                id="panel-3"
-                role="tabpanel"
-                aria-labelledby="tab-3"
-                className="panel"
-              >
-                <div className="fig-head">
-                  <span>FIG. 4 — Reality check</span>
-                  <span className="fig-tag">Verify</span>
-                </div>
-                <div className="fig-body">
-                  <div className="checks">
-                    <div className="check-row">
-                      <span className="check-name">
-                        Largest contentful paint
-                      </span>
-                      <span className="check-target">≤ 2.5s</span>
-                      <span className="check-state">Target</span>
-                    </div>
-                    <div className="check-row">
-                      <span className="check-name">
-                        Cumulative layout shift
-                      </span>
-                      <span className="check-target">&lt; 0.05</span>
-                      <span className="check-state">Target</span>
-                    </div>
-                    <div className="check-row">
-                      <span className="check-name">Aksesibilitas (WCAG)</span>
-                      <span className="check-target">≥ 95</span>
-                      <span className="check-state">Target</span>
-                    </div>
-                    <div className="check-row">
-                      <span className="check-name">Performa animasi</span>
-                      <span className="check-target">60 fps</span>
-                      <span className="check-state">Target</span>
+              {activeIndex === 3 && (
+                <motion.div
+                  key="panel-3"
+                  id="panel-3"
+                  role="tabpanel"
+                  aria-labelledby="tab-3"
+                  className="panel"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.22 }}
+                >
+                  <div className="fig-head">
+                    <span>FIG. 4 — Standar rilis</span>
+                    <span className="fig-tag">Ready</span>
+                  </div>
+                  <div className="fig-body">
+                    <div className="checks">
+                      {[
+                        ["Cepat di desktop & mobile", "≤ 2.5s", "Lulus"],
+                        ["Desain rapi tanpa bergeser", "< 0.05 CLS", "Lulus"],
+                        ["Aman & tervalidasi", "Strict", "Lulus"],
+                        ["Siap dipakai tim", "Handover", "Siap"],
+                      ].map(([name, target, state], i) => (
+                        <motion.div
+                          key={name}
+                          className="check-row"
+                          initial={{ opacity: 0, x: -6 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.25, delay: i * 0.08 }}
+                        >
+                          <span className="check-name">{name}</span>
+                          <span className="check-target">{target}</span>
+                          <span className="check-state">{state}</span>
+                        </motion.div>
+                      ))}
                     </div>
                   </div>
-                </div>
-                <p className="fig-note">
-                  Diukur pada kondisi nyata, bukan asumsi. Apabila melenceng dari
-                  data, segera diperbaiki.
-                </p>
-              </div>
-            )}
+                  <p className="fig-note">
+                    Diperiksa langsung bersama pengguna nyata sebelum serah terima.
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
 
@@ -258,25 +274,49 @@ export function MethodStepperSection() {
           <div
             className="tabs-inner"
             role="tablist"
-            aria-label="Tahapan rekayasa sistem"
+            aria-label="Tahapan kerja sama"
           >
-            {STEPS.map((s, idx) => (
-              <button
-                key={s.tab}
-                id={`tab-${idx}`}
-                ref={(el) => {
-                  tabRefs.current[idx] = el;
-                }}
-                type="button"
-                role="tab"
-                aria-selected={activeIndex === idx}
-                aria-controls={`panel-${idx}`}
-                onClick={() => setActiveIndex(idx)}
-                onKeyDown={(e) => handleKeyDown(e, idx)}
-              >
-                {s.tab}
-              </button>
-            ))}
+            {STEPS.map((s, idx) => {
+              const selected = activeIndex === idx;
+              return (
+                <button
+                  key={s.tab}
+                  id={`tab-${idx}`}
+                  ref={(el) => {
+                    tabRefs.current[idx] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  aria-controls={`panel-${idx}`}
+                  onClick={() => setActiveIndex(idx)}
+                  onKeyDown={(e) => handleKeyDown(e, idx)}
+                  style={{
+                    position: "relative",
+                    background: "transparent",
+                    boxShadow: "none",
+                  }}
+                >
+                  {selected && (
+                    <motion.span
+                      layoutId="method-pill"
+                      transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        borderRadius: "999px",
+                        background: "var(--surface)",
+                        boxShadow: "0 1px 3px rgba(0,0,0,0.12)",
+                        zIndex: 0,
+                      }}
+                    />
+                  )}
+                  <span style={{ position: "relative", zIndex: 1 }}>
+                    {s.tab}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>

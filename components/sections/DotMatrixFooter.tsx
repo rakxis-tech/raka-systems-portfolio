@@ -246,8 +246,8 @@ export function DotMatrixFooter({ site, projects }: DotMatrixFooterProps) {
               <span className="mono">{site.brandDescriptor}</span>
             </a>
             <p>
-              Arsitektur web, produk SaaS, infrastruktur digital, dan otomasi AI.
-              Dibangun untuk digunakan, diukur, dan diiterasi secara berkelanjutan.
+              Raka Indrabrata Setiawan — Freelance Builder untuk website, landing
+              page, AI tools, dan browser extension.
             </p>
           </div>
 

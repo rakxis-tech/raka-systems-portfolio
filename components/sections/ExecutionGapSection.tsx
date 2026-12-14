@@ -168,9 +168,9 @@ export function ExecutionGapSection() {
       <div className="gap-inner">
         <p className="eyebrow gap-top-label">
           <i aria-hidden="true" />
-          Masalah yang sering terjadi
+          Masalah yang sering muncul
         </p>
-        <h2 className="gap-display">Gagasan strategis &amp; kebutuhan operasional</h2>
+        <h2 className="gap-display">Kerja manual &amp; alat tidak terhubung</h2>
         <div className="gap-node" aria-label="The execution gap">
           <span>
             The
@@ -181,10 +181,10 @@ export function ExecutionGapSection() {
           </span>
         </div>
         <p className="gap-sub">
-          Spreadsheet manual · sistem terpisah · arsitektur berlebihan
+          Copy-paste berulang · spreadsheet tercecer · website kurang meyakinkan
         </p>
-        <h2 className="gap-display">Sistem produksi yang berjalan nyata</h2>
-        <p className="eyebrow gap-bot-label">Titik peran saya dalam eksekusi</p>
+        <h2 className="gap-display">Sistem rapi yang menghemat waktu</h2>
+        <p className="eyebrow gap-bot-label">Saya bantu bangun solusinya</p>
       </div>
     </section>
   );

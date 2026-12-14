@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { MotionProvider } from "@/components/ui/MotionProvider";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -19,24 +21,24 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://raka.systems";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Raka Indrabrata — Systems & Build",
-    template: "%s · Raka Systems & Build",
+    default: "Raka Indrabrata Setiawan — Web, AI Tools & Extensions",
+    template: "%s · Raka Indrabrata Setiawan",
   },
   description:
-    "Arsitektur web, produk SaaS, infrastruktur digital, dan otomasi AI oleh Raka Indrabrata Setiawan. Membangun sistem yang terpakai di produksi.",
+    "Freelance Systems Builder — pembuatan website, landing page, AI tools, dan browser extension untuk workflow personal maupun perusahaan.",
   openGraph: {
     type: "website",
     locale: "id_ID",
-    title: "Raka Indrabrata — Systems & Build",
+    title: "Raka Indrabrata Setiawan — Web, AI Tools & Extensions",
     description:
-      "Arsitektur web, produk SaaS, infrastruktur digital, dan otomasi AI—berfokus menyelesaikan hambatan operasional dari kode hingga deployment.",
-    siteName: "Raka Systems & Build",
+      "Pembuatan website, landing page, AI tools, dan browser extension untuk workflow personal maupun perusahaan.",
+    siteName: "Raka Indrabrata Setiawan",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Raka Indrabrata — Systems & Build",
+    title: "Raka Indrabrata Setiawan — Web, AI Tools & Extensions",
     description:
-      "Arsitektur web, produk SaaS, infrastruktur digital, dan otomasi AI.",
+      "Pembuatan website, landing page, AI tools, dan browser extension siap pakai.",
   },
 };
 
@@ -58,10 +60,13 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
-        <a className="skip" href="#content">
-          Langsung ke konten utama
-        </a>
-        {children}
+        <MotionProvider>
+          <ScrollProgress />
+          <a className="skip" href="#content">
+            Langsung ke konten utama
+          </a>
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );
