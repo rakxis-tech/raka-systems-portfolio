@@ -90,59 +90,59 @@ export const ProjectSectionSchema = z.object({
     .max(5, "Section maksimal 5 paragraf"),
 });
 
-export const ProjectSchema = z
-  .object({
-    slug: z
-      .string()
-      .trim()
-      .regex(
-        /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
-        "Slug hanya boleh huruf kecil, angka, dan tanda hubung (-)"
-      )
-      .min(2)
-      .max(60),
-    title: safeText(1, 60, "Judul project"),
-    subtitle: safeText(1, 120, "Subjudul project"),
-    summary: safeText(1, 240, "Ringkasan project"),
-    status: ProjectStatusSchema,
-    themeVariant: ThemeVariantSchema,
-    featured: z.boolean().default(false),
-    order: z
-      .number()
-      .int("Order harus bilangan bulat")
-      .min(0, "Order minimal 0")
-      .max(999, "Order maksimal 999"),
-    published: z.boolean().default(false),
-    categoryLabel: safeText(1, 32, "Label kategori").optional(),
-    mark: safeText(1, 6, "Inisial mark").optional(),
-    tags: z
-      .array(safeText(1, 24, "Tag"))
-      .max(6, "Maksimal 6 tag")
-      .refine((arr) => new Set(arr).size === arr.length, {
-        message: "Tag tidak boleh duplikat",
-      }),
-    role: z.array(safeText(1, 40, "Role")).max(4, "Maksimal 4 role"),
-    stack: z.array(safeText(1, 40, "Stack")).max(8, "Maksimal 8 stack"),
-    url: httpsUrlSchema.optional(),
-    links: z
-      .array(ProjectLinkSchema)
-      .max(4, "Maksimal 4 tautan")
-      .refine((arr) => new Set(arr.map((l) => l.url)).size === arr.length, {
-        message: "URL tautan dalam satu project tidak boleh duplikat",
-      })
-      .default([]),
-    cover: ProjectCoverSchema.optional(),
-    sections: z
-      .array(ProjectSectionSchema)
-      .max(5, "Maksimal 5 section per project")
-      .refine((arr) => new Set(arr.map((s) => s.key)).size === arr.length, {
-        message: "Key section dalam satu project harus unik",
-      })
-      .default([]),
-    createdAt: z.string().datetime().optional(),
-    updatedAt: z.string().datetime().optional(),
-  })
-  .superRefine((proj, ctx) => {
+export const ProjectBaseSchema = z.object({
+  slug: z
+    .string()
+    .trim()
+    .regex(
+      /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+      "Slug hanya boleh huruf kecil, angka, dan tanda hubung (-)"
+    )
+    .min(2)
+    .max(60),
+  title: safeText(1, 60, "Judul project"),
+  subtitle: safeText(1, 120, "Subjudul project"),
+  summary: safeText(1, 240, "Ringkasan project"),
+  status: ProjectStatusSchema,
+  themeVariant: ThemeVariantSchema,
+  featured: z.boolean().default(false),
+  order: z
+    .number()
+    .int("Order harus bilangan bulat")
+    .min(0, "Order minimal 0")
+    .max(999, "Order maksimal 999"),
+  published: z.boolean().default(false),
+  categoryLabel: safeText(1, 32, "Label kategori").optional(),
+  mark: safeText(1, 6, "Inisial mark").optional(),
+  tags: z
+    .array(safeText(1, 24, "Tag"))
+    .max(6, "Maksimal 6 tag")
+    .refine((arr) => new Set(arr).size === arr.length, {
+      message: "Tag tidak boleh duplikat",
+    }),
+  role: z.array(safeText(1, 40, "Role")).max(4, "Maksimal 4 role"),
+  stack: z.array(safeText(1, 40, "Stack")).max(8, "Maksimal 8 stack"),
+  url: httpsUrlSchema.optional(),
+  links: z
+    .array(ProjectLinkSchema)
+    .max(4, "Maksimal 4 tautan")
+    .refine((arr) => new Set(arr.map((l) => l.url)).size === arr.length, {
+      message: "URL tautan dalam satu project tidak boleh duplikat",
+    })
+    .default([]),
+  cover: ProjectCoverSchema.optional(),
+  sections: z
+    .array(ProjectSectionSchema)
+    .max(5, "Maksimal 5 section per project")
+    .refine((arr) => new Set(arr.map((s) => s.key)).size === arr.length, {
+      message: "Key section dalam satu project harus unik",
+    })
+    .default([]),
+  createdAt: z.string().datetime().optional(),
+  updatedAt: z.string().datetime().optional(),
+});
+
+export const ProjectSchema = ProjectBaseSchema.superRefine((proj, ctx) => {
     if (proj.published) {
       if (!proj.sections || proj.sections.length < 1) {
         ctx.addIssue({
