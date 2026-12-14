@@ -29,17 +29,17 @@ export function Reveal({ children, className = "" }: RevealProps) {
           }
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+      { rootMargin: "0px 0px 40px 0px", threshold: 0.01 }
     );
 
     observer.observe(el);
 
     const fallbackTimer = window.setTimeout(() => {
       const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight) {
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
         el.classList.add("in");
       }
-    }, 1400);
+    }, 1000);
 
     return () => {
       observer.disconnect();

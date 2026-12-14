@@ -114,11 +114,17 @@ export async function getAdminSession(
   return verifySessionToken(token);
 }
 
-export function getSessionCookieOptions() {
+export function isHttpsRequest(req: NextRequest): boolean {
+  const proto = req.headers.get("x-forwarded-proto");
+  if (proto) return proto.split(",")[0].trim() === "https";
+  return req.nextUrl.protocol === "https:";
+}
+
+export function getSessionCookieOptions(req?: NextRequest) {
   return {
     name: SESSION_COOKIE_NAME,
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: req ? isHttpsRequest(req) : process.env.NODE_ENV === "production",
     sameSite: "lax" as const,
     path: "/",
     maxAge: SESSION_TTL_SECONDS,

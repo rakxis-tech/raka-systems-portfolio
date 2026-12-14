@@ -45,7 +45,9 @@ export function ShowcaseGrid({ projects }: ShowcaseGridProps) {
         ) : (
           <div className="work-grid">
             {projects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+              <Reveal key={project.slug}>
+                <ProjectCard project={project} />
+              </Reveal>
             ))}
           </div>
         )}

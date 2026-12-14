@@ -58,7 +58,8 @@ export async function POST(req: NextRequest) {
 
   resetLoginRateLimit(ip);
   const token = await createSessionToken();
+  const cookieOpts = getSessionCookieOptions(req);
   const res = NextResponse.json({ ok: true }, { status: 200 });
-  res.cookies.set(getSessionCookieOptions().name, token, getSessionCookieOptions());
+  res.cookies.set(cookieOpts.name, token, cookieOpts);
   return res;
 }

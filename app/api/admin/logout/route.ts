@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { apiError } from "@/lib/api";
-import { SESSION_COOKIE_NAME, verifyMutationOrigin } from "@/lib/auth";
+import { SESSION_COOKIE_NAME, isHttpsRequest, verifyMutationOrigin } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
   if (!verifyMutationOrigin(req)) {
@@ -10,7 +10,7 @@ export async function POST(req: NextRequest) {
   const res = new NextResponse(null, { status: 204 });
   res.cookies.set(SESSION_COOKIE_NAME, "", {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: isHttpsRequest(req),
     sameSite: "lax",
     path: "/",
     maxAge: 0,

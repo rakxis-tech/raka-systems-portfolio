@@ -125,7 +125,7 @@ export function ProjectCard({ project, disableLink = false }: ProjectCardProps) 
 
   return (
     <Link
-      className={`pcard ${variantClass} ${statusClass} reveal`.trim()}
+      className={`pcard ${variantClass} ${statusClass}`.trim()}
       href={`/projects/${project.slug}`}
     >
       {content}

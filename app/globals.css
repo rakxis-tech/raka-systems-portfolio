@@ -1430,6 +1430,14 @@ p {
   gap: clamp(14px, 1.8vw, 22px);
 }
 
+.work-grid > .reveal {
+  display: flex;
+}
+
+.work-grid > .reveal > .pcard {
+  width: 100%;
+}
+
 .pcard {
   display: flex;
   flex-direction: column;
